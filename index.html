@@ -108,13 +108,12 @@
                         <input 
                             type="text" 
                             id="roomCodeInput" 
-                            inputmode="numeric"
-                            pattern="[0-9]*"
                             maxlength="6" 
-                            placeholder="pl. 482910" 
+                            placeholder="pl. A8K92M" 
                             autocomplete="off"
+                            autocapitalize="characters"
                             required
-                            class="w-full text-center text-2xl sm:text-3xl font-bold tracking-[0.25em] py-4 px-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 text-white placeholder-slate-600 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all"
+                            class="w-full text-center text-2xl sm:text-3xl font-bold uppercase tracking-[0.25em] py-4 px-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 text-white placeholder-slate-600 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all"
                         >
                     </div>
                     <button 
@@ -188,27 +187,7 @@
 
         <!-- 2. NÉZET: ADÓ MÓD (Képernyő megosztása) -->
         <section id="shareSection" class="hidden w-full">
-            <!-- Nem támogatott eszköz üzenet (pl. iPhone Safari) -->
-            <div id="unsupportedNotice" class="hidden max-w-md mx-auto bg-cardbg border border-amber-500/30 rounded-3xl p-6 sm:p-8 text-center shadow-2xl">
-                <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center mx-auto mb-4">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-                        <line x1="12" y1="18" x2="12.01" y2="18"></line>
-                    </svg>
-                </div>
-                <h2 class="text-lg font-bold text-white mb-2">Erről a telefonról csak nézni tudsz</h2>
-                <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                    A mobil böngésződ biztonsági okokból nem engedi a saját képernyőd megosztását. Számítógépről (vagy támogatott Androidos Chrome böngészőből) viszont gond nélkül megoszthatod, itt pedig nézheted!
-                </p>
-                <button 
-                    onclick="switchMode('watch')" 
-                    class="w-full py-3 px-5 rounded-2xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-sm transition-colors"
-                >
-                    Váltás a megosztás nézésére
-                </button>
-            </div>
-
-            <!-- Megosztás indítása kártya (Támogatott böngésző esetén) -->
+            <!-- Megosztás indítása kártya (Minden eszközön aktív, nincs előzetes tiltás) -->
             <div id="startShareCard" class="max-w-md mx-auto bg-cardbg border border-slate-800/90 rounded-3xl p-6 sm:p-8 text-center shadow-2xl">
                 <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center mx-auto mb-3">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -232,22 +211,22 @@
                 </button>
             </div>
 
-            <!-- Aktív megosztás nézet (Kód + Előnézet) -->
+            <!-- Aktív megosztás nézet (Kód + Direkt link + Előnézet) -->
             <div id="activeShareContainer" class="hidden w-full space-y-5">
-                <!-- Kód megosztó sáv -->
-                <div class="bg-cardbg border border-violet-500/30 rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <div class="text-center sm:text-left">
-                        <p class="text-xs font-medium uppercase tracking-wider text-violet-400 mb-1">Add meg ezt a kódot a párodnak</p>
-                        <div class="flex items-center justify-center sm:justify-start gap-3">
+                <!-- Kód és direkt link megosztó sáv -->
+                <div class="bg-cardbg border border-violet-500/30 rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="text-center md:text-left">
+                        <p class="text-xs font-medium uppercase tracking-wider text-violet-400 mb-1">Add meg ezt a kódot vagy linket a párodnak</p>
+                        <div class="flex items-center justify-center md:justify-start gap-3">
                             <span id="generatedCodeDisplay" class="text-3xl sm:text-4xl font-extrabold tracking-[0.2em] text-white font-mono">------</span>
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-2.5 w-full sm:w-auto">
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 w-full md:w-auto">
                         <button 
                             id="copyCodeBtn"
                             onclick="copyRoomCode()" 
-                            class="flex-1 sm:flex-initial py-3 px-5 rounded-2xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-sm shadow-lg shadow-violet-600/20 transition-all flex items-center justify-center gap-2"
+                            class="flex-1 sm:flex-initial py-3 px-4 rounded-2xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-sm shadow-lg shadow-violet-600/20 transition-all flex items-center justify-center gap-2"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -257,8 +236,20 @@
                         </button>
 
                         <button 
+                            id="copyLinkBtn"
+                            onclick="copyShareLink()" 
+                            class="flex-1 sm:flex-initial py-3 px-4 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-sm transition-all flex items-center justify-center gap-2"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                            </svg>
+                            <span id="copyLinkBtnText">Link másolása</span>
+                        </button>
+
+                        <button 
                             onclick="disconnectAll()" 
-                            class="py-3 px-4 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 font-semibold text-sm transition-colors"
+                            class="w-full sm:w-auto py-3 px-4 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 font-semibold text-sm transition-colors"
                         >
                             Leállítás
                         </button>
@@ -311,108 +302,32 @@
         };
 
         /**
-         * Oldal betöltésekor ellenőrizzük az eszköz képességeit
+         * Oldal betöltésekor ellenőrizzük az URL paramétert (?code=...)
          */
         window.addEventListener('DOMContentLoaded', () => {
-            checkScreenShareSupport();
-            
-            // Ha az URL-ben van ?code=123456 paraméter, töltsük be automatikusan
             const urlParams = new URLSearchParams(window.location.search);
             const codeParam = urlParams.get('code');
-            if (codeParam && /^\d{6}$/.test(codeParam)) {
-                document.getElementById('roomCodeInput').value = codeParam;
+            if (codeParam) {
+                const cleanedCode = codeParam.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+                if (cleanedCode.length === 6) {
+                    const input = document.getElementById('roomCodeInput');
+                    input.value = cleanedCode;
+                    // Automatikus csatlakozás, ha direkt linkkel érkezett
+                    connectToHost(cleanedCode);
+                }
             }
         });
 
         /**
-         * Ellenőrzi, hogy a böngésző támogatja-e a képernyőmegosztást (getDisplayMedia)
-         */
-        function checkScreenShareSupport() {
-            const isSupported = !!(navigator.mediaDevices && typeof navigator.mediaDevices.getDisplayMedia === 'function');
-            if (!isSupported) {
-                document.getElementById('startShareCard').classList.add('hidden');
-                document.getElementById('unsupportedNotice').classList.remove('hidden');
-            }
-        }
-
-        /**
-         * Nézetváltás a "Megosztás nézése" és "Képernyő megosztása" között
-         */
-        function switchMode(mode) {
-            // Ha aktív hívás van, előbb bontsuk
-            if (localStream || activeCall) {
-                disconnectAll();
-            }
-
-            currentMode = mode;
-            hideToast();
-
-            const tabWatch = document.getElementById('tabWatch');
-            const tabShare = document.getElementById('tabShare');
-            const watchSection = document.getElementById('watchSection');
-            const shareSection = document.getElementById('shareSection');
-
-            if (mode === 'watch') {
-                tabWatch.className = 'py-2.5 px-4 rounded-xl text-sm font-semibold transition-all duration-200 bg-violet-600 text-white shadow-md shadow-violet-600/20';
-                tabShare.className = 'py-2.5 px-4 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-white';
-                watchSection.classList.remove('hidden');
-                shareSection.classList.add('hidden');
-            } else {
-                tabShare.className = 'py-2.5 px-4 rounded-xl text-sm font-semibold transition-all duration-200 bg-violet-600 text-white shadow-md shadow-violet-600/20';
-                tabWatch.className = 'py-2.5 px-4 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-white';
-                shareSection.classList.remove('hidden');
-                watchSection.classList.add('hidden');
-            }
-        }
-
-        /**
-         * Állapotjelző frissítése a fejlécben
-         */
-        function updateStatus(state, text) {
-            const dot = document.getElementById('statusDot');
-            const label = document.getElementById('statusText');
-            label.textContent = text;
-
-            dot.className = 'w-2 h-2 rounded-full ';
-            if (state === 'idle') {
-                dot.className += 'bg-slate-400';
-            } else if (state === 'waiting') {
-                dot.className += 'bg-amber-400 animate-pulse';
-            } else if (state === 'live') {
-                dot.className += 'bg-emerald-400 animate-pulse';
-            } else if (state === 'error') {
-                dot.className += 'bg-rose-500';
-            }
-        }
-
-        /**
-         * Barátságos értesítő üzenet megjelenítése
-         */
-        function showToast(message, type = 'info') {
-            const toast = document.getElementById('toastMessage');
-            const text = document.getElementById('toastText');
-            text.textContent = message;
-
-            toast.className = 'mb-5 px-4 py-3 rounded-2xl border text-sm font-medium flex items-center justify-between transition-all duration-300 ';
-            if (type === 'error') {
-                toast.className += 'bg-rose-500/10 border-rose-500/30 text-rose-200';
-            } else if (type === 'success') {
-                toast.className += 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200';
-            } else {
-                toast.className += 'bg-violet-500/10 border-violet-500/30 text-violet-200';
-            }
-            toast.classList.remove('hidden');
-        }
-
-        function hideToast() {
-            document.getElementById('toastMessage').classList.add('hidden');
-        }
-
-        /**
-         * 6 jegyű véletlen szobakód generálása
+         * 6 jegyű könnyen olvasható szobakód generálása (félreérthető karakterek nélkül)
          */
         function generateRoomCode() {
-            return Math.floor(100000 + Math.random() * 900000).toString();
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = '';
+            for (let i = 0; i < 6; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return code;
         }
 
         /**
@@ -423,25 +338,44 @@
         async function startScreenShare() {
             hideToast();
 
+            // Közvetlen ellenőrzés kizárólag kattintáskor, előzetes mobil-tiltás nélkül
+            if (!navigator.mediaDevices || typeof navigator.mediaDevices.getDisplayMedia !== 'function') {
+                showToast('A böngésződ nem támogatja a képernyőmegosztást. iPhone-on az Apple rendszere nem engedi a böngészős megosztást, de nézni tudod a párod képernyőjét!', 'error');
+                return;
+            }
+
             try {
-                // Képernyő és rendszerhang lekérése
+                // Első próba: videó + rendszerhang
                 localStream = await navigator.mediaDevices.getDisplayMedia({
-                    video: {
-                        cursor: 'always',
-                        frameRate: { ideal: 30, max: 60 }
-                    },
-                    audio: {
-                        echoCancellation: false,
-                        noiseSuppression: false,
-                        autoGainControl: false
-                    }
+                    video: true,
+                    audio: true
                 });
             } catch (err) {
-                console.warn('Képernyőmegosztás megszakítva vagy sikertelen:', err);
-                if (err.name !== 'NotAllowedError') {
-                    showToast('Nem sikerült elindítani a képernyőmegosztást.', 'error');
+                console.warn('Első megosztási próba (audio: true) sikertelen, újrapróbálás hang nélkül:', err);
+                
+                // Ha a felhasználó kifejezetten elutasította vagy bezárta a választóablakot
+                if (err.name === 'NotAllowedError' || err.name === 'AbortError') {
+                    showToast('A képernyőmegosztás meg lett szakítva.', 'info');
+                    return;
                 }
-                return;
+
+                // Fallback: sok mobil böngésző (pl. Android Chrome) csak hang nélkül engedi a képernyőmegosztást
+                try {
+                    localStream = await navigator.mediaDevices.getDisplayMedia({
+                        video: true,
+                        audio: false
+                    });
+                } catch (fallbackErr) {
+                    console.error('Képernyőmegosztás sikertelen:', fallbackErr);
+                    if (fallbackErr.name === 'NotAllowedError' || fallbackErr.name === 'AbortError') {
+                        showToast('A képernyőmegosztás meg lett szakítva.', 'info');
+                    } else if (fallbackErr.name === 'NotSupportedError') {
+                        showToast('Ez a böngésző vagy eszköz nem támogatja a képernyőmegosztást (iPhone-on az Apple nem engedélyezi).', 'error');
+                    } else {
+                        showToast('Nem sikerült elindítani a képernyőmegosztást. Ellenőrizd a böngésző engedélyeit!', 'error');
+                    }
+                    return;
+                }
             }
 
             // Ha a felhasználó a böngésző saját "Megosztás leállítása" gombjára kattint
@@ -516,26 +450,51 @@
         }
 
         /**
-         * Szobakód másolása vágólapra (iframe-biztos megoldással)
+         * Szobakód és direkt link másolása vágólapra (iframe-biztos megoldással)
          */
-        function copyRoomCode() {
-            if (!currentRoomCode) return;
-
+        function copyToClipboardFallback(textToCopy, successCallback, errorFallbackMsg) {
             const tempInput = document.createElement('textarea');
-            tempInput.value = currentRoomCode;
+            tempInput.value = textToCopy;
             document.body.appendChild(tempInput);
             tempInput.select();
             try {
                 document.execCommand('copy');
-                const btnText = document.getElementById('copyBtnText');
-                btnText.textContent = 'Kimásolva!';
-                setTimeout(() => {
-                    btnText.textContent = 'Kód másolása';
-                }, 2000);
+                successCallback();
             } catch (err) {
-                showToast('Nem sikerült a másolás, írd le a kódot: ' + currentRoomCode, 'info');
+                showToast(errorFallbackMsg, 'info');
             }
             document.body.removeChild(tempInput);
+        }
+
+        function copyRoomCode() {
+            if (!currentRoomCode) return;
+            copyToClipboardFallback(
+                currentRoomCode,
+                () => {
+                    const btnText = document.getElementById('copyBtnText');
+                    btnText.textContent = 'Kimásolva!';
+                    setTimeout(() => {
+                        btnText.textContent = 'Kód másolása';
+                    }, 2000);
+                },
+                'Nem sikerült a másolás, írd le a kódot: ' + currentRoomCode
+            );
+        }
+
+        function copyShareLink() {
+            if (!currentRoomCode) return;
+            const shareUrl = window.location.origin + window.location.pathname + '?code=' + currentRoomCode;
+            copyToClipboardFallback(
+                shareUrl,
+                () => {
+                    const btnText = document.getElementById('copyLinkBtnText');
+                    btnText.textContent = 'Link másolva!';
+                    setTimeout(() => {
+                        btnText.textContent = 'Link másolása';
+                    }, 2000);
+                },
+                'Direkt link: ' + shareUrl
+            );
         }
 
         /**
@@ -547,9 +506,9 @@
             event.preventDefault();
             hideToast();
 
-            const rawCode = document.getElementById('roomCodeInput').value.trim();
-            if (!/^\d{6}$/.test(rawCode)) {
-                showToast('Kérlek, pontosan 6 számjegyből álló kódot adj meg!', 'error');
+            const rawCode = document.getElementById('roomCodeInput').value.trim().toUpperCase();
+            if (!/^[A-Z0-9]{6}$/.test(rawCode)) {
+                showToast('Kérlek, pontosan 6 karakterből álló kódot adj meg!', 'error');
                 return;
             }
 
@@ -733,10 +692,10 @@
             document.getElementById('modeTabs').classList.remove('hidden');
             document.getElementById('playerContainer').classList.add('hidden');
             document.getElementById('joinCard').classList.remove('hidden');
+            document.getElementById('startShareCard').classList.remove('hidden');
             document.getElementById('activeShareContainer').classList.add('hidden');
             document.getElementById('viewerCountBadge').classList.add('hidden');
             
-            checkScreenShareSupport();
             updateStatus('idle', 'Készen áll');
         }
     </script>
